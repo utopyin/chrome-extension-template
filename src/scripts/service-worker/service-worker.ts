@@ -1,36 +1,41 @@
-console.log('Background Service Worker Loaded')
+console.log("Background Service Worker Loaded");
 
-chrome.runtime.onInstalled.addListener(async () => {
-    console.log('Extension installed')
-})
+chrome.runtime.onInstalled.addListener(() => {
+  console.log("Extension installed");
+});
 
-chrome.action.setBadgeText({ text: 'ON' })
+chrome.action.setBadgeText({ text: "ON" });
 
 chrome.action.onClicked.addListener(() => {
-    chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
-        const activeTab = tabs[0]
-        chrome.tabs.sendMessage(activeTab.id!, { message: 'clicked_browser_action' })
-    })
-})
-
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    const { command } = message
-    switch (command) {
-        case 'hello-world':
-            console.log('Hello World, from the Background Service Worker')
-            sendResponse({ success: true, message: 'Hello World' })
-            break
-        default:
-            break
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const activeTab = tabs[0];
+    if (!activeTab.id) {
+      return;
     }
-})
+    chrome.tabs.sendMessage(activeTab.id, {
+      message: "clicked_browser_action",
+    });
+  });
+});
 
-chrome.commands.onCommand.addListener(command => {
-    console.log(`Command: ${command}`)
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  const { command } = message;
+  switch (command) {
+    case "hello-world":
+      console.log("Hello World, from the Background Service Worker");
+      sendResponse({ success: true, message: "Hello World" });
+      break;
+    default:
+      break;
+  }
+});
 
-    if (command === 'refresh_extension') {
-        chrome.runtime.reload()
-    }
-})
+chrome.commands.onCommand.addListener((command) => {
+  console.log(`Command: ${command}`);
 
-export {}
+  if (command === "refresh_extension") {
+    chrome.runtime.reload();
+  }
+});
+
+export {};

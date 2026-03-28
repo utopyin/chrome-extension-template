@@ -1,5 +1,6 @@
-import '@/styles/index.css'
-import { createRoot } from 'react-dom/client'
-import Options from './Options'
+import "@/styles/index.css";
+import { createRoot } from "react-dom/client";
+import Options from "./options";
 
-createRoot(document.getElementById('options-root')!).render(<Options />)
+// biome-ignore lint/style/noNonNullAssertion: -
+createRoot(document.getElementById("options-root")!).render(<Options />);
