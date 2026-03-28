@@ -1,3 +1,5 @@
+Forked from https://github.com/utopyin/chrome-extension-template
+
 # React + Tailwind Chrome Extension Template
 
 > **Updated 2026** — Fully modernized with React 19, Tailwind CSS v4, Vite 6, TypeScript 5.9, and pnpm.
